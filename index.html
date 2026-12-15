@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>Sebastian Keogh — Personal Profile</title>
+<link rel="apple-touch-icon" href="logo.webp">
+<style>
+:root{--ink:#08090b;--navy:#26323b;--red:#c45249;--green:#267a56;--paper:#fff;--muted:#aab0b5;--line:#e5e7e9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--navy);color:#111}
+body{min-height:100dvh}.app{width:100%;max-width:520px;min-height:100dvh;margin:auto;background:var(--navy);position:relative;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.topbar{height:54px;background:#050607;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:relative;z-index:2}
+.topbar button{border:0;background:none;color:#fff;font-size:25px;min-width:35px;padding:4px}.topbar .heading{font-size:14px;font-weight:600}
+.brand-logo{width:30px;height:30px;object-fit:contain;border-radius:50%;display:block;flex:0 0 auto}
+.topbar .brand-logo{margin-right:9px}
+.topbar .brand-title{display:flex;align-items:center;justify-content:center;flex:1;min-width:0}
+.profile-titlebar .brand-logo{width:38px;height:38px;margin:0 auto 4px}
+.profile-titlebar .pt-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+#view{min-height:calc(100dvh - 54px);padding-bottom:20px;background:var(--navy)}
+.home{padding:14px 14px 25px}.credrow{height:64px;border-radius:4px;margin-bottom:10px;padding:9px 12px;color:#fff;display:flex;align-items:center;justify-content:space-between;border:0;width:100%;text-align:left;box-shadow:0 1px 4px #0004}
+.credrow.red{background:var(--red)}.credrow.green{background:var(--green)}.credrow b{display:block;font-size:13px;font-weight:500}.credrow small{display:block;font-size:10px;margin-top:3px}.round{width:22px;height:22px;border-radius:50%;background:#fff;color:#26805a;display:grid;place-items:center;font-size:16px;font-weight:700}
+.validate{display:block;margin:275px auto 18px;background:#fff;color:#656b71;border:0;border-radius:22px;padding:10px 22px;font-size:12px;box-shadow:0 1px 3px #0002}.contact{background:#fff;color:#17191b;padding:14px;margin:0 -14px -25px;font-size:12px}.checkin{background:#315a89;color:white;border:0;border-radius:5px;padding:10px 15px;width:100%;margin-top:9px;font-size:13px}
+.pinpage{background:var(--red);min-height:calc(100dvh - 54px);display:flex;flex-direction:column;color:#fff}.pinhead{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:13px}.pinhead button{border:0;background:none;color:#fff;font-size:22px}.pinmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;padding:25px}.pinmain p{font-size:12px;text-align:center;margin:0 0 28px}.dots{display:flex;gap:15px}.dot{width:13px;height:13px;border-radius:50%;background:#a83e38}.dot.on{background:#fff}.pinerror{height:20px;font-size:11px;margin-top:18px}.keypad{background:#d6d7db;padding:5px 5px calc(13px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.key{height:47px;background:#fff;border:1px solid #d1d2d5;border-radius:4px;color:#161719;font-size:21px;display:flex;align-items:center;justify-content:center;flex-direction:column}.key small{font-size:7px;letter-spacing:1px}.key:active{background:#c5c8cc}.key.empty{visibility:hidden}
+.detail{background:#fff;min-height:calc(100dvh - 54px);padding-bottom:25px}.detailbanner{height:70px;background:var(--red);color:white;padding:10px 14px;text-align:center;position:relative}.detailbanner .back{position:absolute;left:12px;top:12px;color:#fff;background:none;border:0;font-size:21px}.detailbanner b{display:block;font-size:13px;font-weight:500}.detailbanner small{font-size:9px}.detailtabs{display:flex;background:var(--red);color:#fff}.detailtabs button{width:50%;border:0;background:transparent;color:#fff;padding:10px;font-size:12px}.detailtabs button.active{border-bottom:2px solid #fff;font-weight:700}
+.demo-stamp{display:block;text-align:center;color:#8b211c;background:#ffe5e3;border:2px solid #bd4942;padding:7px;margin:12px auto;width:calc(100% - 28px);font-size:11px;font-weight:900;letter-spacing:1.5px}
+.infobox{margin:12px 14px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:12px}.infobox label{display:block;color:#777;font-size:10px;margin-bottom:5px}.infobox strong{font-size:13px;font-weight:500}.fakephoto{width:105px;height:118px;background:linear-gradient(145deg,#e6b5b2,#c66e68);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;color:#7d2722;font-weight:900;font-size:12px;letter-spacing:1px}.demo-grid{display:flex;gap:14px;align-items:center;margin:15px}.demo-seal{border:3px double #31506a;border-radius:50%;width:100px;height:100px;display:grid;place-items:center;text-align:center;color:#31506a;font-size:10px;font-weight:900}.notcode{margin:18px 14px;border:2px dashed #9da3a8;background:#f4f5f6;padding:17px;text-align:center;font-size:11px;color:#5d6469;font-weight:800;letter-spacing:1px}
+.paper{background:#fff;min-height:calc(100dvh - 54px);padding:0 0 25px}.sectionlabel{background:#f0f1f3;padding:11px 15px;font-size:10px;color:#6c7175;font-weight:700;letter-spacing:.5px}.menuitem{width:100%;background:#fff;border:0;border-bottom:1px solid #eceef0;padding:13px 15px;display:flex;align-items:center;text-align:left;color:#17191b;gap:12px}.menuitem .ico{width:24px;text-align:center;font-size:19px}.menuitem b{display:block;font-size:13px;font-weight:500}.menuitem small{display:block;color:#747a80;font-size:10px;margin-top:3px}.chev{margin-left:auto;color:#9ba0a4;font-size:20px}
+.search{margin:10px 12px;border:0;background:#f0f1f2;border-radius:6px;padding:10px 12px;width:calc(100% - 24px);font-size:13px}
+.settingsitem{background:#fff;width:100%;border:0;border-bottom:1px solid #eceef0;padding:13px 15px;text-align:left;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#16191b}.toggle{width:35px;height:20px;border-radius:15px;background:#d5d8db;position:relative}.toggle:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:white;left:2px;top:2px;box-shadow:0 1px 2px #0003}.toggle.on{background:#63a6df}.toggle.on:after{left:17px}
+.about{font-size:11px;color:#777;padding:12px 15px}.toast{position:fixed;z-index:9;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:#fff;padding:10px 15px;border-radius:20px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:540px){body{background:#d9dce0}.app{box-shadow:0 0 24px #0002}}
+
+/* Screenshot-inspired personal profile layout */
+.profile-screen{background:#fff;min-height:calc(100dvh - 54px);color:#111;padding-bottom:28px}
+.profile-titlebar{height:78px;background:#050607;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;text-align:center}
+.profile-titlebar .pt-main{font-size:16px;font-weight:500;line-height:1.25}
+.profile-titlebar .pt-sub{font-size:10px;color:#d7d7d7;margin-top:4px}
+.profile-titlebar button{border:0;background:none;color:#fff;font-size:24px;min-width:32px}
+.profile-tabs{display:flex;background:#cf4d45;color:#fff;height:54px}
+.profile-tabs button{width:50%;border:0;background:transparent;color:#fff;font-size:16px;opacity:.78}
+.profile-tabs button.active{opacity:1;border-bottom:4px solid #f5e87b}
+.profile-demo-note{background:#fff4d6;color:#6c4a00;text-align:center;font-size:9px;font-weight:800;letter-spacing:1px;padding:6px 8px;border-bottom:1px solid #f0dfad}
+.profile-overview{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px 12px;align-items:start;min-height:270px}
+.profile-fields{padding-top:8px;min-width:0}
+.profile-field{margin:0 0 18px}
+.profile-field label{display:block;color:#85898d;font-size:14px;font-weight:700;margin-bottom:4px}
+.profile-field strong{display:block;color:#111;font-size:20px;font-weight:400;overflow-wrap:anywhere}
+.profile-photo{width:100%;height:230px;object-fit:contain;object-position:center center;border-radius:2px;background:#fff;display:block}
+.profile-lower{border-top:1px solid #e5e5e5;margin-top:2px;padding:22px 14px 12px;min-height:165px}
+.profile-name{font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.3px}
+.profile-address{font-size:14px;color:#929292;margin-top:5px;line-height:1.3}
+.profile-tag{display:inline-flex;margin-top:15px;background:#59636d;color:#fff;border-radius:6px;padding:10px 14px;font-size:15px;font-weight:700}
+.profile-bottom{margin:22px 14px 0;border-top:1px solid #e4e4e4;padding:20px 8px 12px;text-align:center}
+.profile-bottom-content{display:flex;align-items:center;justify-content:center;gap:18px;max-width:360px;margin:0 auto;text-align:left}.profile-qr-image{display:block;width:150px;height:150px;max-width:48%;object-fit:contain;flex:0 1 150px}.profile-refreshed{min-width:0;font-size:11px;color:#777;line-height:1.45}.profile-refreshed strong{display:block;color:#333;font-size:12px;font-weight:600;margin-bottom:4px}.profile-refreshed time{display:block;color:#555;font-size:11px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.profile-details{padding:18px 15px 30px}
+.profile-details .profile-field{padding-bottom:12px;border-bottom:1px solid #ececec}
+@media(max-width:360px){.profile-photo{height:200px}.profile-field label{font-size:12px}.profile-field strong{font-size:18px}.profile-name{font-size:20px}}
+
+</style></head>
+<body><div class="app">
+<header class="topbar" style="display:none"><button id="left" aria-label="Back">⚙</button><span class="heading" id="title">Personal Profile</span><button id="right" aria-label="Add">＋</button></header>
+<main id="view"></main><div id="toast" class="toast"></div></div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), view=$('#view'), title=$('#title');
+let page='home',returnPage='home',selected='licence',tab='overview',pin='';
+const cards={licence:{title:"Provisional Driver's Licence",sub:"Active until 8 February 2027",tone:"red"},health:{title:"Health Credential",sub:"Credential • 2026",tone:"green"}};
+function msg(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(msg.timer);msg.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+function top(t,l='⚙',r='＋'){title.textContent=t;$('#left').textContent=l;$('#right').textContent=r;$('.topbar').style.display=page==='detail'?'none':''}
+function go(p){page=p;render()}
+function render(){$('.topbar').style.display=page==='detail'?'none':'';({home,pin:pinPage,detail,add,settings,history,about,troubleshoot}[page]||home)()}
+function home(){top('Employee Profile Demo','⚙','＋');view.innerHTML=`<div class="home">${Object.entries(cards).map(([id,c])=>`<button class="credrow ${c.tone}" data-card="${id}"><span><b>${c.title}</b><small>${c.sub}</small></span><span class="round">${id==='health'?'✓':'●'}</span></button>`).join('')}<button class="validate" id="validate">Validate</button><div class="contact"><b></b><button class="checkin" id="checkin">Sample Safe Check-in</button></div></div>`;view.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{selected=b.dataset.card;tab='overview';go('detail')});$('#validate').onclick=()=>msg('Demo validation only — no official check');$('#checkin').onclick=()=>msg('Sample check-in only — nothing sent')}
+function pinPage(){top(cards[selected].title,'⌄','•••');view.innerHTML=`<div class="pinpage"><div class="pinhead"><button id="pinback">⌄</button><span>${cards[selected].title}</span><span>•••</span></div><div class="pinmain"><p>credential requires your PIN to access.</p><div class="dots">${[0,1,2,3].map((_,i)=>`<i class="dot ${pin.length>i?'on':''}"></i>`).join('')}</div><div class="pinerror" id="pinerror">${pin.length?'':' '}</div></div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'blank',0,'del'].map(n=>n==='blank'?'<div class="key empty"></div>':`<button class="key" data-key="${n}">${n==='del'?'⌫':n}</button>`).join('')}</div></div>`;$('#pinback').onclick=()=>{pin='';go('home')};view.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(k==='del')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;renderPinOnly()})}
+function renderPinOnly(){const dots=view.querySelectorAll('.dot');dots.forEach((d,i)=>d.classList.toggle('on',pin.length>i));if(pin.length===4){if(pin==='1111'){pin='';go('detail')}else{pin='';$('#pinerror').textContent='Incorrect Pin.';setTimeout(()=>{if(page==='pin')renderPinOnly()},30)}}}
+function detail(){
+top("Personal Profile",'','');
+const portrait = "portrait.jpg";
+view.innerHTML=`<div class="profile-screen">
+  <div class="profile-titlebar">
+    <span aria-hidden="true" style="width:32px"></span>
+    <div class="pt-brand"><div class="pt-main">Personal Profile</div><div class="pt-sub">Valid until 8 February 2027</div></div>
+    <span aria-hidden="true" style="width:32px"></span>
+  </div>
+  <div class="profile-tabs">
+    <button id="overview" class="${tab==='overview'?'active':''}">Overview</button>
+    <button id="details" class="${tab==='details'?'active':''}">Details</button>
+  </div>
+  <div class="profile-demo-note"></div>
+  ${tab==='overview'?`
+    <div class="profile-overview">
+      <div class="profile-fields">
+        <div class="profile-field"><label>Profile Reference</label><strong>GQ4687</strong></div>
+        <div class="profile-field"><label>Date of Birth</label><strong>31/12/2007</strong></div>
+        <div class="profile-field"><label>Category</label><strong>C</strong></div>
+      </div>
+      <img class="profile-photo" alt="Client-provided portrait, including the original white overlays" src="${portrait}">
+    </div>
+    <div class="profile-lower">
+      <div class="profile-name">SEBASTIAN J KEOGH</div>
+      <div class="profile-address">21 Juice Drive, West Lakes, SA 5021</div>
+      <div class="profile-tag">P1</div>
+    </div>
+    <div class="profile-bottom"><div class="profile-bottom-content"><img class="profile-qr-image" src="qr-code.webp" alt="QR code graphic"><div class="profile-refreshed"><strong>Last refreshed</strong><time id="lastRefreshed" aria-live="polite">Updating…</time></div></div></div>
+  `:`
+    <div class="profile-details">
+      <div class="profile-field"><label>Profile Name</label><strong>SEBASTIAN J KEOGH</strong></div>
+      <div class="profile-field"><label>Address</label><strong>21 Juice Drive, West Lakes, SA 5021</strong></div>
+      <div class="profile-field"><label>Date of Birth</label><strong>31/01/2008</strong></div>
+      <div class="profile-field"><label>Category</label><strong>C</strong></div>
+      <div class="profile-field"><label>Reference</label><strong>GQ4687</strong></div>
+      <div class="profile-field"><label>Validity</label><strong>8/02/2027</strong></div>
+    </div>
+  `}
+</div>`;
+const refreshed=$('#lastRefreshed');if(refreshed){const refreshedAt=new Date();refreshed.textContent=refreshedAt.toLocaleString(undefined,{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit'});refreshed.dateTime=refreshedAt.toISOString()}
+
+
+$('#overview').onclick=()=>{tab='overview';detail()};
+$('#details').onclick=()=>{tab='details';detail()};
+}function add(){top('Add Credential','‹','');view.innerHTML=`<div class="paper"><input class="search" id="search" placeholder="⌕  Search"><div class="sectionlabel">FREQUENTLY USED</div>${[['◉',"Driver's Licence",'driving credential'],['▣','Proof of Age Card','age-card screen'],['♜','Recreational Boat Licence','Sample boating credential'],['▰','Vehicle Registration','Sample vehicle record']].map(x=>item(...x)).join('')}<div class="sectionlabel">GENERAL</div>${item('✚','Sample Health Credential','Demonstration health record')}${item('▤','Other Sample Card','Add a fictional sample card')}</div>`;$('#search').oninput=()=>{let q=$('#search').value.toLowerCase();view.querySelectorAll('.menuitem').forEach(el=>el.hidden=!el.innerText.toLowerCase().includes(q))};view.querySelectorAll('.menuitem').forEach(b=>b.onclick=()=>{msg('Sample credential added');go('home')})}
+function item(icon,name,desc){return `<button class="menuitem"><span class="ico">${icon}</span><span><b>${name}</b><small>${desc}</small></span><span class="chev">›</span></button>`}
+function settings(){top('Settings','‹','');view.innerHTML=`<div class="paper">${[['Change Passcode','›','pass'],['Unlock with Face ID','toggle','face'],['Validation Sounds','toggle','sound'],['Renewal Reminders','›','reminders']].map(([n,v,id])=>setting(n,v,id)).join('')}<div class="sectionlabel"></div>${[['Validation History','history'],['About','about'],['Troubleshooting','troubleshoot'],['Send Feedback','feedback']].map(([n,id])=>`<button class="settingsitem" data-go="${id}">${n}<span class="chev">›</span></button>`).join('')}<div class="about">Version 1.0 • Local demonstration build</div></div>`;view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='feedback')msg('Feedback is not connected');else go(b.dataset.go)});view.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>b.querySelector('.toggle').classList.toggle('on'));view.querySelector('[data-pass]')?.addEventListener('click',()=>msg('Demo passcode is fixed at 1111'))}
+function setting(n,v,id){return `<button class="settingsitem" ${v==='toggle'?`data-toggle="${id}"`:`data-pass="${id}"`}>${n}<span>${v==='toggle'?'<i class="toggle"></i>':'<span class="chev">›</span>'}</span></button>`}
+function history(){top('Validation History','‹','');view.innerHTML=`<div class="paper"><div class="demo-stamp">DEMO HISTORY</div><p style="padding:15px;font-size:13px">No validation history recorded.</p></div>`}
+function about(){top('About','‹','');view.innerHTML=`<div class="paper"><div class="infobox"><label>Application</label><strong>Credentials — Local Demo</strong></div><div class="infobox"><label>Version</label><strong>1.0</strong></div><p class="about">This is an offline demonstration interface. It is not affiliated with any government or credential issuer.</p></div>`}
+function troubleshoot(){top('Troubleshooting','‹','');view.innerHTML=`<div class="paper"><div class="infobox"><strong>For this local demo, use PIN 1111.</strong></div><div class="infobox"><strong>All sample data is fictional and remains in this file.</strong></div></div>`}
+$('#left').onclick=()=>{if(page==='home')go('settings');else if(page==='detail'||page==='pin'||page==='add'||page==='settings'||page==='history'||page==='about'||page==='troubleshoot')go('home')};
+$('#right').onclick=()=>{if(page==='home')go('add');else if(page==='pin')msg('More options are not available in this demo')};
+go('detail');
+})();
+</script></body></html>
