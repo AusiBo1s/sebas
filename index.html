@@ -129,4 +129,85 @@ $('#left').onclick=()=>{if(page==='home')go('settings');else if(page==='detail'|
 $('#right').onclick=()=>{if(page==='home')go('add');else if(page==='pin')msg('More options are not available in this demo')};
 go('detail');
 })();
+
+  <style>
+#pull-refresh-indicator {
+    position: fixed;
+    top: -65px;
+    left: 0;
+    width: 100%;
+    padding: 18px;
+    box-sizing: border-box;
+    text-align: center;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    z-index: 99999;
+    transition: top 0.2s ease;
+}
+</style>
+
+<div id="pull-refresh-indicator">
+    Pull down to refresh
+</div>
+
+<script>
+(function () {
+    const indicator = document.getElementById("pull-refresh-indicator");
+    if (!indicator) return;
+
+    let startY = 0;
+    let pullDistance = 0;
+    let isPulling = false;
+    let refreshing = false;
+
+    const threshold = 80;
+
+    document.addEventListener("touchstart", function (e) {
+        if (window.scrollY === 0 && !refreshing) {
+            startY = e.touches[0].clientY;
+            pullDistance = 0;
+            isPulling = true;
+        }
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (e) {
+        if (!isPulling || refreshing) return;
+
+        pullDistance = e.touches[0].clientY - startY;
+
+        if (pullDistance > 0 && window.scrollY === 0) {
+            const distance = Math.min(pullDistance * 0.5, 100);
+
+            indicator.style.top = (distance - 65) + "px";
+
+            indicator.textContent =
+                pullDistance >= threshold
+                ? "Release to refresh"
+                : "Pull down to refresh";
+        }
+    }, { passive: true });
+
+    document.addEventListener("touchend", function () {
+        if (!isPulling) return;
+
+        if (pullDistance >= threshold && window.scrollY === 0) {
+            refreshing = true;
+            indicator.textContent = "Refreshing...";
+            indicator.style.top = "0px";
+
+            setTimeout(function () {
+                window.location.reload();
+            }, 300);
+        } else {
+            indicator.style.top = "-65px";
+        }
+
+        isPulling = false;
+        startY = 0;
+        pullDistance = 0;
+    });
+})();
+</script>
+  
 </script></body></html>
