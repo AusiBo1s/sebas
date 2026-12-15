@@ -142,36 +142,49 @@ go('detail');
     let pullDistance = 0;
     let isPulling = false;
     let refreshing = false;
+
     const threshold = 80;
 
     document.addEventListener("touchstart", function (e) {
-        if (window.scrollY === 0 && !refreshing && e.touches.length === 1) {
+        if (refreshing || e.touches.length !== 1) return;
+
+        const scrollArea = document.querySelector(".profile-screen");
+        const atTop = scrollArea
+            ? scrollArea.scrollTop <= 0
+            : window.scrollY <= 0;
+
+        if (atTop) {
             startY = e.touches[0].clientY;
             pullDistance = 0;
             isPulling = true;
         }
-    }, { passive: true });
+    }, { passive: true, capture: true });
 
     document.addEventListener("touchmove", function (e) {
-        if (!isPulling || refreshing) return;
+        if (!isPulling || refreshing || e.touches.length !== 1) return;
+
         pullDistance = e.touches[0].clientY - startY;
 
-        if (pullDistance > 0 && window.scrollY === 0) {
+        if (pullDistance > 0) {
+            e.preventDefault();
+
             const distance = Math.min(pullDistance * 0.5, 100);
             indicator.style.top = (distance - 65) + "px";
+
             indicator.textContent = pullDistance >= threshold
                 ? "Release to refresh"
                 : "Pull down to refresh";
         }
-    }, { passive: true });
+    }, { passive: false, capture: true });
 
     document.addEventListener("touchend", function () {
         if (!isPulling) return;
 
-        if (pullDistance >= threshold && window.scrollY === 0) {
+        if (pullDistance >= threshold) {
             refreshing = true;
             indicator.textContent = "Refreshing...";
             indicator.style.top = "0px";
+
             setTimeout(function () {
                 window.location.reload();
             }, 300);
