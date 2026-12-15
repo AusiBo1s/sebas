@@ -108,7 +108,7 @@ view.innerHTML=`<div class="profile-screen">
     <div class="profile-details">
       <div class="profile-field"><label>Profile Name</label><strong>SEBASTIAN J KEOGH</strong></div>
       <div class="profile-field"><label>Address</label><strong>21 Juice Drive, West Lakes, SA 5021</strong></div>
-      <div class="profile-field"><label>Date of Birth</label><strong>31/12/2007</strong></div>
+      <div class="profile-field"><label>Date of Birth</label><strong>31/01/2008</strong></div>
       <div class="profile-field"><label>Category</label><strong>C</strong></div>
       <div class="profile-field"><label>Reference</label><strong>GQ4687</strong></div>
       <div class="profile-field"><label>Validity</label><strong>8/02/2027</strong></div>
@@ -142,55 +142,69 @@ go('detail');
     let pullDistance = 0;
     let isPulling = false;
     let refreshing = false;
+    let hasTakenOver = false;
 
     const threshold = 90;
     const activationDistance = 25;
 
-    document.addEventListener("touchstart", function (e) {
-        if (refreshing || e.touches.length !== 1) return;
+    function pageIsAtTop(target) {
+        const root = document.scrollingElement || document.documentElement;
+        if (root.scrollTop > 0 || window.scrollY > 0) return false;
 
-        if (window.scrollY <= 0) {
-            startY = e.touches[0].clientY;
-            pullDistance = 0;
-            isPulling = true;
+        let element = target;
+        while (element && element !== document.body && element !== document.documentElement) {
+            const style = window.getComputedStyle(element);
+            const canScroll = /(auto|scroll)/.test(style.overflowY) && element.scrollHeight > element.clientHeight;
+            if (canScroll && element.scrollTop > 0) return false;
+            element = element.parentElement;
         }
-    }, { passive: true });
-
-    document.addEventListener("touchmove", function (e) {
-        if (!isPulling || refreshing || e.touches.length !== 1) return;
-
-        pullDistance = e.touches[0].clientY - startY;
-
-        if (pullDistance > activationDistance && window.scrollY <= 0) {
-            e.preventDefault();
-
-            const distance = Math.min((pullDistance - activationDistance) * 0.55, 100);
-            indicator.style.transition = "none";
-            indicator.style.top = (distance - 65) + "px";
-
-            indicator.textContent = pullDistance >= threshold
-                ? "Release to refresh"
-                : "Pull down to refresh";
-        }
-    }, { passive: false });
+        return true;
+    }
 
     function reset() {
         isPulling = false;
+        hasTakenOver = false;
         startY = 0;
         pullDistance = 0;
         indicator.style.transition = "top 0.2s ease";
         indicator.style.top = "-65px";
     }
 
+    document.addEventListener("touchstart", function (e) {
+        if (refreshing || e.touches.length !== 1) return;
+        if (!pageIsAtTop(e.target)) return;
+
+        startY = e.touches[0].clientY;
+        pullDistance = 0;
+        isPulling = true;
+        hasTakenOver = false;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (e) {
+        if (!isPulling || refreshing || e.touches.length !== 1) return;
+
+        pullDistance = e.touches[0].clientY - startY;
+        if (pullDistance <= activationDistance || !pageIsAtTop(e.target)) return;
+
+        hasTakenOver = true;
+        e.preventDefault();
+
+        const distance = Math.min((pullDistance - activationDistance) * 0.55, 100);
+        indicator.style.transition = "none";
+        indicator.style.top = (distance - 65) + "px";
+        indicator.textContent = pullDistance >= threshold
+            ? "Release to refresh"
+            : "Pull down to refresh";
+    }, { passive: false });
+
     document.addEventListener("touchend", function () {
         if (!isPulling) return;
 
-        if (pullDistance >= threshold && window.scrollY <= 0) {
+        if (hasTakenOver && pullDistance >= threshold && pageIsAtTop(document.body)) {
             refreshing = true;
             indicator.style.transition = "top 0.2s ease";
             indicator.textContent = "Refreshing...";
             indicator.style.top = "0px";
-
             setTimeout(function () {
                 window.location.reload();
             }, 300);
@@ -200,20 +214,6 @@ go('detail');
     }, { passive: true });
 
     document.addEventListener("touchcancel", reset, { passive: true });
-})();
-</script>
-
-        isPulling = false;
-        startY = 0;
-        pullDistance = 0;
-    }, { passive: true });
-
-    document.addEventListener("touchcancel", function () {
-        isPulling = false;
-        startY = 0;
-        pullDistance = 0;
-        indicator.style.top = "-65px";
-    }, { passive: true });
 })();
 </script>
 </body></html>
